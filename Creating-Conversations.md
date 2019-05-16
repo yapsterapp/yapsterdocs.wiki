@@ -1,6 +1,6 @@
 # Creating Conversations
 
-**NOTE**: all requests must be [authenticated](/Authentication).
+**NOTE**: all requests must be [authenticated](./Authentication).
 
 |                   |                                                        |
 | :-                | :-                                                     |
@@ -58,18 +58,18 @@ Things to note:
 * You _must_ specify a `"name"` (title) for the conversation.
 * The “type”, “visibility”, and “join_policy” should always be as specified above (other values are a potential future enhancement.)
 * It is advised to use a `"client_id"` to guard against double posting if/when a request is resubmitted due to failure.
-* Specifying an `"external_uid"` will help you [find the conversation](/Finding-Things#finding-conversations) again later.
+* Specifying an `"external_uid"` will help you [find the conversation](./Finding-Things#finding-conversations) again later.
 * Giving a `"conversation_pic_url"` will display the corresponding image as a title image on the conversation.
 * You can address both individual users and groups of users (and any combination thereof.)
 * The `"user_ids"` and `"group_ids"` lists _must_ always be provided—even when _not_ addressing that type of entity (e.g. you must still provide an empty `"user_ids"` array when only addressing groups.)
 
 ## Addressing Users
 
-To address individual users in a conversation [find their user IDs](/Finding-Things#finding-users) and provide them as an array under the `"user_ids"` field when creating the conversation.
+To address individual users in a conversation [find their user IDs](./Finding-Things#finding-users) and provide them as an array under the `"user_ids"` field when creating the conversation.
 
 ## Addressing Groups
 
-To address entire groups of users in a conversation [find their group IDs](/Finding-Things#finding-groups) and provide them as an array under the `"group_ids"` field when creating the conversation.
+To address entire groups of users in a conversation [find their group IDs](./Finding-Things#finding-groups) and provide them as an array under the `"group_ids"` field when creating the conversation.
 
 ### Intersecting Groups
 

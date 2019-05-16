@@ -1,6 +1,6 @@
 # Posting Messages to Conversations
 
-**NOTE**: all requests must be [authenticated](/Authentication).
+**NOTE**: all requests must be [authenticated](./Authentication).
 
 ## Required Record Details
 
@@ -8,13 +8,13 @@ In order to send a message to a conversation you need:
 
 * The org `id` of the organization in the conversation exists.
 
-  See: [Finding Orgs](/Finding-Things#finding-orgs)
+  See: [Finding Orgs](./Finding-Things#finding-orgs)
 * The conversation `id` to which you wish to post.
 
-  See: [Finding Conversations](/Finding-Things#finding-conversations)
+  See: [Finding Conversations](./Finding-Things#finding-conversations)
 * The `user_id`s of any users you wish to `@mention`.
 
-  See: [Finding Users](/Finding-Things#finding-users)
+  See: [Finding Users](./Finding-Things#finding-users)
   
 ## Constructing Your Message
 
@@ -42,7 +42,7 @@ There are two options for including videos in messages:
 
 ### `@mention`ing Users
 
-To `@mention` a user (and have them receive a push notification for your message) you must [find their user ID](/Finding-Things#finding-users) and then include the string `@<user-id>` within the body of your message.
+To `@mention` a user (and have them receive a push notification for your message) you must [find their user ID](./Finding-Things#finding-users) and then include the string `@<user-id>` within the body of your message.
 
 ## Posting the Message
 

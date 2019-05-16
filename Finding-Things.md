@@ -1,6 +1,6 @@
 # Finding Things
 
-**NOTE**: all requests must be [authenticated](/Authentication).
+**NOTE**: all requests must be [authenticated](./Authentication).
 
 In general there are three ways to retrieve the full details of an entity within Yapster:
 
@@ -36,7 +36,7 @@ Typically users are only assigned to a single org, however if your user is assig
 | :-          | :-                                                 |
 | **user-id** | the UUID of the user whose org memberships to list |
 
-(Typically you will only be able to, and only be interested in, listing the orgs for the user you are authenticated as. Not sure what that ID is? [Retrieve your authenticated user details](/Authentication#retrieving-your-authenticated-user-details).)
+(Typically you will only be able to, and only be interested in, listing the orgs for the user you are authenticated as. Not sure what that ID is? [Retrieve your authenticated user details](./Authentication#retrieving-your-authenticated-user-details).)
 
 ### Example Request
 
@@ -291,7 +291,7 @@ When creating a conversation you can (optionally) specify an `external_uid` to m
 
 |                   |                                                                                         |
 | :-                | :-                                                                                      |
-| **Path**          | [`/api/orgs/{org-id}]/conversations/by-external-uid/{external-uid}`[get-conv-by-ext-id] |
+| **Path**          | [`/api/orgs/{org-id}/conversations/by-external-uid/{external-uid}`][get-conv-by-ext-id] |
 | **Method**        | `GET`                                                                                   |
 | **Response Type** | `application/json`                                                                      |
 
