@@ -15,10 +15,5 @@ To supplement these generated docs we also have the following guides:
 * [Creating Conversations](./Creating-Conversations)
 * [Posting Messages](./Posting-Messages)
 
-## yapster embedded
-
-## embedded in yapster
-
-
 
 
