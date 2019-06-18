@@ -14,6 +14,7 @@ To supplement these generated docs we also have the following guides:
 * [Direct Messaging a User](./Direct-Messaging)
 * [Creating Conversations](./Creating-Conversations)
 * [Posting Messages](./Posting-Messages)
+* [Opening the App](./Opening-the-App)
 
 
 
