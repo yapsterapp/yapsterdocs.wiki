@@ -70,15 +70,30 @@ Delegated Authentication is intended for use by external API clients that need t
 
 [post-delegated-login]: https://api.yapsterchat.com/api/swagger/index.html?url=/api/swagger.json#!/auth/post_delegated_login
 
-In order to use delegated authentication you will need to be provided (by Yapster) a delegated authorization token for the user(s) you wish to authenticate as.
+In order to use delegated authentication you will need to be provided (by Yapster) a delegated authorization ID and secret with which you can construct signed JWTs (conforming to [IETF RFC 7519](https://tools.ietf.org/html/rfc7519)) requesting authorization on behalf of individual users.
+
+### Constructing JWTs for Delegated Authentication Requests
+
+Per [RFC 7519](https://tools.ietf.org/html/rfc7519) the JWT submitted to Yapster for delegated authentication should constitute the following claims:
+
+| Claim Name | Value                                                         |
+| :-         | :-                                                            |
+| `iss`      | the delegation authorization ID provided by Yapster           |
+| `aud`      | the Yapster Org ID in which to authenticate                   |
+| `sub`      | the external ID of the user for whom you with to authenticate |
+| `iat`      | per the RFC—the "issued at" timestamp of the JWT              |
+
+(All other standard JWT fields are optional.)
+
+As stated above, in addition to the value of the `iss` claim you will also be provided with a shared secret that must be used to sign the JWT before submission.
 
 ### Request Parameters
 
 The request must include a JSON encoded request body containing:
 
-| Name      | Value                                        |
-| :-        | :-                                           |
-| **token** | the delegated auth token supplied by Yapster |
+| Name      | Value                                          |
+| :-        | :-                                             |
+| **token** | a Base 64 encoded signed JWT as detailed above |
 
 ### Example Request
 
