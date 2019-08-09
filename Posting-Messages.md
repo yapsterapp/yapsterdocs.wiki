@@ -88,10 +88,12 @@ To be sent as `application/json`:
   "message_video_url": "", // may be null
   "media_ref": [], // see note below
   // optional
-  "client_id": "<unique ID to prevent double posting>",
+  "client_id": "<unique ID to prevent double posting, in UUID format>",
   "external_uid": "<unique ID to identify your own messages in callbacks>"
 }
 ```
+
+If using a `"client_id"` to uniquely identify the message (and prevent potential double posting) please ensure that the ID is a UUID conforming to the RFC 4122 standard text representation, e.g. `dd9f962e-72e1-498b-a039-73faa5866d5f`.
 
 About that `"media_ref"` field … if you want to attach more than one image to a message you need to populate the `"media_ref"` rather than specifying a `"message_pic_url"`. Unfortunately entries inside the array need to be _encoded_ as serialized [EDN](https://github.com/edn-format/edn) and so should be _strings_ as in:
 
