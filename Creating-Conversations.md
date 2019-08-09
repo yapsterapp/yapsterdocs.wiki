@@ -45,7 +45,7 @@ To be sent as `application/json`:
     "user_ids": ["<user ID>", "<user ID>", …],
     "group_ids": ["<group ID>", "<group ID>", …],
     // optional
-    "client_id": "<unique ID to prevent double posting>",
+    "client_id": "<unique ID to prevent double posting, in UUID format>",
     "external_uid": "<unique ID to aid retrieval>"
     "conversation_pic_url": "https://example.com/header/image.jpg"
     "callback": {"url": "https://example.com/callback"}
@@ -57,7 +57,7 @@ Things to note:
 
 * You _must_ specify a `"name"` (title) for the conversation.
 * The “type”, “visibility”, and “join_policy” should always be as specified above (other values are a potential future enhancement.)
-* It is advised to use a `"client_id"` to guard against double posting if/when a request is resubmitted due to failure.
+* It is advised to use a `"client_id"` to guard against double posting if/when a request is resubmitted due to failure. This should be a UUID in standard, RFC 4122, string format, e.g. `dd9f962e-72e1-498b-a039-73faa5866d5f`.
 * Specifying an `"external_uid"` will help you [find the conversation](./Finding-Things#finding-conversations) again later.
 * Giving a `"conversation_pic_url"` will display the corresponding image as a title image on the conversation.
 * You can address both individual users and groups of users (and any combination thereof.)
