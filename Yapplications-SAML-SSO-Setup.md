@@ -24,3 +24,9 @@ An SP initiated flow is _optional_ and only required if the Service Provider wis
 * Name ID mapping details (e.g. map to payroll ID, email, etc.) 
 * Required Attribute Statements (names and expected value mappings.)
 * Sandbox environment—with admin user access—with which Yapster can test and verify integration.
+
+## Endpoints 
+
+The endpoints are standard SAML endpoints. In order to use them, you will need a workspace configured (and the `org-id` indentifier for the accompanying organisation. 
+
+[Swagger Docs for Yapplications](https://api.yapsterchat.com/api/swagger/index.html?url=/api/swagger.json#/yapplications)
