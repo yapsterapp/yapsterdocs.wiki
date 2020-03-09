@@ -15,6 +15,7 @@ To supplement these generated docs we also have the following guides:
 * [Creating Conversations](./Creating-Conversations)
 * [Posting Messages](./Posting-Messages)
 * [Opening the App](./Opening-the-App)
+* [SSO Setup](https://github.com/yapsterapp/yapsterdocs/wiki/Yapplications-SAML-SSO-Setup)
 
 
 
