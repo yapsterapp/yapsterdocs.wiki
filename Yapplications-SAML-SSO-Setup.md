@@ -29,4 +29,7 @@ An SP initiated flow is _optional_ and only required if the Service Provider wis
 
 The endpoints are standard SAML endpoints. In order to use them, you will need a workspace configured (and the `org-id` indentifier for the accompanying organisation). 
 
+**NB:** Depending on your browser, you might need to scroll down after clicking the link below.
+
 [Swagger Docs for Yapplications](https://api.yapsterchat.com/api/swagger/index.html?url=/api/swagger.json#/yapplications)
+
