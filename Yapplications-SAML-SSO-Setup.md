@@ -16,6 +16,7 @@ An SP initiated flow is _optional_ and only required if the Service Provider wis
 ## Yapster Will Provide
 
 * A copy of the certificate and public key used for signing our SAML Responses and Assertions. This will be provided over a secure channel (e.g. https://keybase.io)
+* Our IdP Entity ID value
 
 ## Service Provider Will Provide
 
