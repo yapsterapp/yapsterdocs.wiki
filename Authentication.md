@@ -14,11 +14,11 @@ $ curl -H "Authorization: Token <auth token value>" <api endpoint url>
 
 |                   |                           |
 | :-                | :-                        |
-| **Path**          | [`/api/login`][get-login] |
+| **Path**          | [`/api/unified-login`][get-login] |
 | **Method**        | `GET`                     |
 | **Response Type** | `application/json`        |
 
-[get-login]: https://api.yapsterchat.com/api/swagger/index.html?url=/api/swagger.json#!/auth/get_login
+[get-login]: https://api.yapsterchat.com/api/swagger/index.html?url=/api/swagger.json#!/auth/get_unified_login
 
 ### Request Parameters
 
@@ -26,7 +26,7 @@ The request must include the following HTTP _query_ parameters:
 
 | Name         | Value                              |
 | :-           | :-                                 |
-| **id**       | the users registered email address |
+| **email**    | the users registered email address |
 | **password** | the (plaintext) password           |
 
 ### Example Request
@@ -37,7 +37,7 @@ Authenticating as the user with email address ‘user@example.com’ and passwor
 $ curl \
   -X GET \
   -H 'Accept: application/json' \
-  'https://devapi.yapsterchat.com/api/login?id=user%40example.com&password=abcd1234'
+  'https://devapi.yapsterchat.com/api/unified-login?id=user%40example.com&password=abcd1234'
 ```
 
 Note that due to being passed as _query_ parameters the username and password must be URL escaped (‘@’ becomes ‘%40’.)
@@ -48,15 +48,20 @@ A successful response will be a JSON document consisting of:
 
 ```js
 {
-  "id": "<user UUID>",
-  "updated_at": "<ISO-8601 timestamp>",
-  "token": "<encoded token>"
+  "login-status": "password-ok",
+  "auth-user": {
+    "id": "<user UUID>",
+    "token": "<encoded token>",
+    "updated_at": "<ISO-8601 timestamp>"
+  }
 }
 ```
 
-Extract the `"token"` value from the response and use it as the `Authorization` header value in all subsequent API requests per the instructions for [making authenticated API requests](#making-authenticated-api-requests).
+Extract the `"token"` value from within the returned `"auth-user"` record in the response and use it as the `Authorization` header value in all subsequent API requests per the instructions for [making authenticated API requests](#making-authenticated-api-requests).
 
-If the provided authentication details do not match an active user account then a HTTP ‘unauthorized’ (status `401`) response will be returned.
+If the email address provided is not registered then a response of `{ "login-status": "no-user-email-fail" }` will be returned.
+
+If the provided password does not match the account a response of `{ "login-status": "no-password-email-sent" }` will be returned and a login email will be sent.
 
 ## Delegated Authentication
 
